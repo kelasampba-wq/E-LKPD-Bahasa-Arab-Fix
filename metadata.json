@@ -1,0 +1,6 @@
+{
+  "name": "E-LKPD Bahasa Arab Kelas VII MTs",
+  "description": "الْكِتَابُ الإِضَافِيُّ الإِلِكْتُرُونِيُّ — Media pembelajaran interaktif bahasa Arab kelas VII MTs berbasis Differentiated Instruction (Low, Middle, High) untuk empat maharah.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,250 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Identitas siswa kelas VII MTs dan level kemampuan diferensiasi.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID siswa.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Nama lengkap siswa.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "className": {
+          "type": "string",
+          "description": "Kelas VII A sampai VII I.",
+          "enum": ["VII A", "VII B", "VII C", "VII D", "VII E", "VII F", "VII G", "VII H", "VII I"]
+        },
+        "absentNumber": {
+          "type": "string",
+          "description": "Nomor absen siswa.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Pilihan avatar ilustrasi siswa Muslim.",
+          "enum": ["girl", "boy"]
+        },
+        "preferredLevel": {
+          "type": "string",
+          "description": "Tingkat kemampuan aktif siswa.",
+          "enum": ["low", "middle", "high"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "className", "absentNumber", "avatar", "preferredLevel", "createdAt", "updatedAt"]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "Progres materi, latihan, dan jawaban sementara siswa per dars dan level.",
+      "type": "object",
+      "properties": {
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "darsId": {
+          "type": "integer",
+          "enum": [1, 2, 3]
+        },
+        "level": {
+          "type": "string",
+          "enum": ["low", "middle", "high"]
+        },
+        "completedMaterials": {
+          "type": "array",
+          "description": "Daftar maharah yang materinya telah diselesaikan (maks 4)."
+        },
+        "completedPractices": {
+          "type": "array",
+          "description": "Daftar maharah yang latihannya telah diselesaikan (maks 4)."
+        },
+        "draftIstima": {
+          "type": "object",
+          "description": "Jawaban sementara evaluasi istima."
+        },
+        "draftQiraah": {
+          "type": "object",
+          "description": "Jawaban sementara evaluasi qiraah."
+        },
+        "draftKalam": {
+          "type": "object",
+          "description": "Jawaban sementara evaluasi kalam."
+        },
+        "draftKitabah": {
+          "type": "object",
+          "description": "Jawaban sementara evaluasi kitabah."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["studentUid", "darsId", "level", "completedMaterials", "completedPractices", "updatedAt"]
+    },
+    "EvaluationRecord": {
+      "title": "EvaluationRecord",
+      "description": "Hasil evaluasi 4 maharah siswa per dars dan level beserta penilaian guru.",
+      "type": "object",
+      "properties": {
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "className": {
+          "type": "string",
+          "enum": ["VII A", "VII B", "VII C", "VII D", "VII E", "VII F", "VII G", "VII H", "VII I"]
+        },
+        "absentNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "darsId": {
+          "type": "integer",
+          "enum": [1, 2, 3]
+        },
+        "level": {
+          "type": "string",
+          "enum": ["low", "middle", "high"]
+        },
+        "istimaScore": {
+          "type": "number"
+        },
+        "kalamScore": {
+          "type": "number"
+        },
+        "qiraahScore": {
+          "type": "number"
+        },
+        "kitabahScore": {
+          "type": "number"
+        },
+        "averageScore": {
+          "type": "number"
+        },
+        "istimaSubmitted": {
+          "type": "boolean"
+        },
+        "kalamSubmitted": {
+          "type": "boolean"
+        },
+        "qiraahSubmitted": {
+          "type": "boolean"
+        },
+        "kitabahSubmitted": {
+          "type": "boolean"
+        },
+        "istimaAnswers": {
+          "type": "array"
+        },
+        "qiraahAnswers": {
+          "type": "array"
+        },
+        "kalamResponses": {
+          "type": "array"
+        },
+        "kitabahResponses": {
+          "type": "array"
+        },
+        "kalamNeedsReview": {
+          "type": "boolean"
+        },
+        "teacherNote": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentUid",
+        "studentName",
+        "className",
+        "absentNumber",
+        "darsId",
+        "level",
+        "istimaScore",
+        "kalamScore",
+        "qiraahScore",
+        "kitabahScore",
+        "averageScore",
+        "istimaSubmitted",
+        "kalamSubmitted",
+        "qiraahSubmitted",
+        "kitabahSubmitted",
+        "kalamNeedsReview",
+        "teacherNote",
+        "submittedAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Daftar UID guru yang memiliki akses admin ke rekap nilai.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["teacher"]
+        }
+      },
+      "required": ["uid", "role"]
+    }
+  },
+  "firestore": {
+    "/students/{studentUid}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Profil identitas siswa kelas VII."
+    },
+    "/progress/{progressId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "Progres belajar dan auto-save jawaban sementara per siswa, dars, dan level."
+    },
+    "/evaluations/{evalId}": {
+      "schema": { "$ref": "#/entities/EvaluationRecord" },
+      "description": "Nilai dan jawaban evaluasi 4 maharah per siswa, dars, dan level."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Dokumen peran guru/admin."
+    }
+  }
+}

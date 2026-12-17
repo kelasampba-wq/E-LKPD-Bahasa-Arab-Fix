@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-arabic: "Noto Naskh Arabic", "Amiri", "Cairo", serif;
+    --font-arabic-display: "Cairo", "Noto Naskh Arabic", sans-serif;
+    --font-arabic-deco: "Aref Ruqaa", "Amiri", serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fbff;
+    color: #1e293b;
+  }
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2;
+}
+
+.font-arabic-display {
+  font-family: var(--font-arabic-display);
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 1.75;
+}
+
+.font-arabic-deco {
+  font-family: var(--font-arabic-deco);
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 1.85;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gentle pastel animations (GPU-composited transform/opacity only) */
+@keyframes floatCloud {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(12px, -6px, 0);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(2deg);
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes waveHand {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(10deg);
+  }
+  75% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-float-cloud {
+  animation: floatCloud 7s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.5s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkleStar 3.2s ease-in-out infinite;
+}
+
+.animate-wave {
+  animation: waveHand 2.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-page-enter {
+  animation: fadeSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-cloud,
+  .animate-float-gentle,
+  .animate-twinkle,
+  .animate-wave,
+  .animate-page-enter {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+}

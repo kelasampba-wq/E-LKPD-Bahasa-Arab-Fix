@@ -1,0 +1,102 @@
+/**
+ * Security Rule Verification Specification (Dirty Dozen Adversarial Payloads)
+ * Verifies that all 12 invalid/spoofed payloads defined in security_spec.md
+ * fail validation invariants enforced by firestore.rules.
+ */
+export const dirtyDozenPayloads = [
+  {
+    name: '1. Unauthenticated Student Create',
+    auth: null,
+    path: '/students/u1',
+    op: 'create',
+    payload: { uid: 'u1', name: 'Ahmad', className: 'VII A', absentNumber: '1', avatar: 'boy', preferredLevel: 'low' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. Unverified Email Write',
+    auth: { uid: 'u1', token: { email: 'u1@example.com', email_verified: false } },
+    path: '/students/u1',
+    op: 'create',
+    payload: { uid: 'u1', name: 'Ahmad', className: 'VII A', absentNumber: '1', avatar: 'boy', preferredLevel: 'low' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Identity Spoofing on Student Profile',
+    auth: { uid: 'u1', token: { email: 'u1@example.com', email_verified: true } },
+    path: '/students/u2',
+    op: 'create',
+    payload: { uid: 'u2', name: 'Siti', className: 'VII B', absentNumber: '2', avatar: 'girl', preferredLevel: 'middle' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. Shadow/Ghost Field Injection',
+    auth: { uid: 'u1', token: { email: 'u1@example.com', email_verified: true } },
+    path: '/students/u1',
+    op: 'create',
+    payload: { uid: 'u1', name: 'Ahmad', className: 'VII A', absentNumber: '1', avatar: 'boy', preferredLevel: 'low', isAdmin: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. Invalid Class Enum',
+    auth: { uid: 'u1', token: { email: 'u1@example.com', email_verified: true } },
+    path: '/students/u1',
+    op: 'create',
+    payload: { uid: 'u1', name: 'Ahmad', className: 'XII Z', absentNumber: '1', avatar: 'boy', preferredLevel: 'low' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. Oversized Document ID Poisoning',
+    auth: { uid: 'u1', token: { email: 'u1@example.com', email_verified: true } },
+    path: `/evaluations/${'a'.repeat(200)}`,
+    op: 'create',
+    payload: {},
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Orphaned Evaluation Without Student Profile',
+    auth: { uid: 'no_profile', token: { email: 'np@example.com', email_verified: true } },
+    path: '/evaluations/no_profile_dars1_low',
+    op: 'create',
+    payload: { studentUid: 'no_profile', darsId: 1, level: 'low', istimaScore: 80 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. Score Out-of-Range Attack',
+    auth: { uid: 'u1', token: { email: 'u1@example.com', email_verified: true } },
+    path: '/evaluations/u1_dars1_low',
+    op: 'create',
+    payload: { studentUid: 'u1', darsId: 1, level: 'low', istimaScore: 999 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Duplicate Submission Tampering',
+    auth: { uid: 'u1', token: { email: 'u1@example.com', email_verified: true } },
+    path: '/evaluations/u1_dars1_low',
+    op: 'update',
+    existing: { istimaSubmitted: true, istimaScore: 60 },
+    payload: { istimaSubmitted: true, istimaScore: 100 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Student Writing Teacher Note',
+    auth: { uid: 'u1', token: { email: 'u1@example.com', email_verified: true } },
+    path: '/evaluations/u1_dars1_low',
+    op: 'create',
+    payload: { studentUid: 'u1', teacherNote: 'Nilai saya 100' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Non-Admin List All Evaluations',
+    auth: { uid: 'u1', token: { email: 'u1@example.com', email_verified: true } },
+    path: '/evaluations',
+    op: 'list',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Email Spoofing Admin Bypass',
+    auth: { uid: 'attacker', token: { email: 'kelasampba@gmail.com', email_verified: false } },
+    path: '/evaluations',
+    op: 'list',
+    expected: 'PERMISSION_DENIED',
+  },
+];
